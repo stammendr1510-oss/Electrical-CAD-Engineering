@@ -1,0 +1,27 @@
+name: Проверка CAD
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Проверить опубликованный учебный комплект
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m zipfile -t Electrical-CAD-Engineering-0.1.0.zip
+          python -m zipfile -e Electrical-CAD-Engineering-0.1.0.zip "$RUNNER_TEMP/ecad"
+          cd "$RUNNER_TEMP/ecad/Electrical-CAD-Engineering"
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+          python scripts/check_memory.py
+          python src/ecad.py examples/one-line.json --out build
+          python scripts/build_site.py build build/site
