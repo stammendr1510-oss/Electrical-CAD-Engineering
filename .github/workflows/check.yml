@@ -1,0 +1,35 @@
+name: Проверка CAD
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Проверить версии схем и исходники
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f src/ecad.py ]; then
+            echo 'Источник проверки: рабочее дерево Git'
+          else
+            echo 'Источник проверки: архив прототипа 0.1.5'
+            python -m zipfile -t Electrical-CAD-Engineering-0.1.5.zip
+            python -m zipfile -e Electrical-CAD-Engineering-0.1.5.zip "$RUNNER_TEMP/ecad"
+            cd "$RUNNER_TEMP/ecad/Electrical-CAD-Engineering"
+          fi
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+          python scripts/check_memory.py
+          python src/dispatch.py projects/agent-pilot/tasks.json projects/agent-pilot/events.json
+          for scheme in one-line bus-vt ps-110-10; do
+            python src/ecad.py "examples/$scheme.json" --out "build/$scheme" --strict-labels
+          done
+          python scripts/build_site.py build/ps-110-10 build/site
