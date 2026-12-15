@@ -1,0 +1,62 @@
+{
+  "voltage_check": {
+    "status": "Проверено",
+    "nominal_levels_kv": [
+      10,
+      110
+    ],
+    "ports": 12,
+    "connections": 6
+  },
+  "vector_check": {
+    "DXF": {
+      "primitives": 29,
+      "status": "Совпало"
+    },
+    "SVG": {
+      "primitives": 29,
+      "status": "Совпало"
+    },
+    "PDF": {
+      "primitives": 29,
+      "status": "Совпало"
+    }
+  },
+  "devices": 7,
+  "connections": 6,
+  "graph": [
+    [
+      "B110.in",
+      "Q110.out"
+    ],
+    [
+      "B110.out",
+      "T1.hv"
+    ],
+    [
+      "B110.tap",
+      "TV110.in"
+    ],
+    [
+      "F10.in",
+      "Q10.out"
+    ],
+    [
+      "Q10.in",
+      "T1.lv"
+    ],
+    [
+      "Q110.in",
+      "S110.out"
+    ]
+  ],
+  "dxf_audit_errors": 0,
+  "normative_status": "Не проверено",
+  "drawing_checks": {
+    "labels": {
+      "method": "Приближённые габариты Helvetica в координатах модели, не измерение DXF",
+      "voltage_labels": 2,
+      "findings": []
+    }
+  }
+}

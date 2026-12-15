@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrical CAD Engineering — учебная схема 110/10 кВ</title>
+<meta name="description" content="Рабочий прототип электрического CAD. Учебная однолинейная схема, редактируемый DXF и отчёт проверок.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192638;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(68rem,100%);margin:auto;padding:clamp(1rem,4vw,2.4rem)}
+header{border-bottom:1px solid #c5d0df;padding-bottom:1rem}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.12;margin:.3rem 0}h2{font-size:1.25rem;margin:0 0 .45rem}
+.kicker{color:#315278;font-weight:700;margin:0}section{margin:1rem 0;padding:1rem 1.2rem;background:white;border:1px solid #cad6e5;border-radius:.65rem}
+a{color:#164a81}a:focus-visible{outline:3px solid #2259a0;outline-offset:3px}
+nav,.files{display:flex;flex-wrap:wrap;gap:.55rem .85rem}
+.files a{border:1px solid #7595b8;border-radius:.4rem;padding:.65rem .85rem;text-decoration:none}
+.files a:hover{background:#e8f1fb}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.7rem}
+.stats div{border-top:2px solid #b8cce1;padding-top:.45rem}.stats dt{font-weight:700}.stats dd{margin:0}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:.35rem;border:1px solid #d5deeb}figcaption{margin:.65rem 0}
+.note{border-left:4px solid #b67728}footer{font-size:.92rem;color:#37485b}
+</style></head><body><main>
+<header>
+<p class="kicker">Прототип · контрольная версия 0.1.5</p>
+<h1>Electrical CAD Engineering</h1>
+<p>Генерация и проверка учебных однолинейных схем без ИИ при исполнении программы.</p>
+<nav aria-label="Проект на GitHub">
+<a href="https://github.com/stammendr1510-oss/Electrical-CAD-Engineering">Репозиторий</a>
+<a href="https://github.com/stammendr1510-oss/Electrical-CAD-Engineering/pull/1">Изменения (Pull Request)</a>
+<a href="https://github.com/stammendr1510-oss/Electrical-CAD-Engineering/actions">Сборки GitHub Actions</a>
+</nav>
+</header>
+<section aria-labelledby="scheme"><h2 id="scheme">Контрольная схема ПС 110/10 кВ</h2>
+<figure><img src="ps-110-10.svg" width="180" height="100" alt="Однолинейная учебная схема: источник 110 кВ, выключатель, шина с ответвлением к ТН, силовой трансформатор и отходящее присоединение 10 кВ.">
+<figcaption>Синтетический пример. Две подписи напряжения получены из исходной модели без изменения электрических соединений.</figcaption></figure>
+<div class="files"><a href="ps-110-10.dxf" download>DXF · редактируемый</a><a href="ps-110-10.pdf">PDF</a><a href="ps-110-10.svg">SVG</a><a href="ps-110-10-report.json">Отчёт JSON</a></div>
+</section>
+<section aria-labelledby="checks"><h2 id="checks">Результаты локальной проверки</h2>
+<dl class="stats"><div><dt>7</dt><dd>аппаратов</dd></div><div><dt>6</dt><dd>связей</dd></div><div><dt>12</dt><dd>выводов</dd></div><div><dt>29</dt><dd>примитивов в каждом формате</dd></div></dl>
+<p>По сохранённому отчёту: ошибок аудита DXF нет, замечаний к размещению подписей нет. 41 тест прошёл локально. <strong>GitHub Actions для версии 0.1.5: не проверено.</strong></p>
+</section>
+<section class="note"><h2>Ограничения</h2><p>УГО не подтверждены по ГОСТ; это учебный прототип, не проектная документация. Размеры подписей оцениваются по модели, а не измеряются в конкретном CAD-просмотрщике. Панель статическая: не запускает расчёты и не принимает исходные данные.</p></section>
+<footer>Публичный комплект содержит только синтетический пример и отчёт генератора.</footer>
+</main></body></html>

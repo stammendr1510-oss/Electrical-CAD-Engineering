@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="100mm" viewBox="0 0 180 100">
+<g stroke="black" stroke-width="0.35" fill="none">
+<line x1="20" y1="34" x2="37" y2="34" stroke-width="0.35"/>
+<line x1="47" y1="34" x2="62" y2="34" stroke-width="0.35"/>
+<line x1="82" y1="34" x2="97" y2="34" stroke-width="0.35"/>
+<line x1="113" y1="34" x2="132" y2="34" stroke-width="0.35"/>
+<line x1="142" y1="34" x2="159" y2="34" stroke-width="0.35"/>
+<line x1="72" y1="34" x2="72" y2="56" stroke-width="0.35"/>
+<line x1="72" y1="56" x2="85" y2="56" stroke-width="0.35"/>
+<line x1="85" y1="56" x2="85" y2="70" stroke-width="0.35"/>
+<line x1="62" y1="34" x2="82" y2="34" stroke-width="0.7"/>
+<circle cx="72" cy="34" r="0.65" fill="black" stroke="none"/>
+<line x1="159" y1="34" x2="171" y2="34" stroke-width="0.35"/>
+<line x1="171" y1="34" x2="167" y2="32" stroke-width="0.35"/>
+<line x1="171" y1="34" x2="167" y2="36" stroke-width="0.35"/>
+<line x1="132" y1="38" x2="142" y2="38" stroke-width="0.35"/>
+<line x1="142" y1="38" x2="142" y2="30" stroke-width="0.35"/>
+<line x1="142" y1="30" x2="132" y2="30" stroke-width="0.35"/>
+<line x1="132" y1="30" x2="132" y2="38" stroke-width="0.35"/>
+<line x1="37" y1="38" x2="47" y2="38" stroke-width="0.35"/>
+<line x1="47" y1="38" x2="47" y2="30" stroke-width="0.35"/>
+<line x1="47" y1="30" x2="37" y2="30" stroke-width="0.35"/>
+<line x1="37" y1="30" x2="37" y2="38" stroke-width="0.35"/>
+<circle cx="14" cy="34" r="6" fill="none" stroke="black"/>
+<line x1="10" y1="34" x2="12" y2="32" stroke-width="0.35"/>
+<line x1="12" y1="32" x2="16" y2="36" stroke-width="0.35"/>
+<line x1="16" y1="36" x2="18" y2="34" stroke-width="0.35"/>
+<circle cx="102" cy="34" r="5" fill="none" stroke="black"/>
+<circle cx="108" cy="34" r="5" fill="none" stroke="black"/>
+<circle cx="85" cy="75" r="5" fill="none" stroke="black"/>
+<circle cx="85" cy="81" r="5" fill="none" stroke="black"/>
+</g>
+<text x="72" y="26" font-size="4" font-family="Helvetica, sans-serif">B110</text>
+<text x="159" y="25" font-size="4" font-family="Helvetica, sans-serif">F10</text>
+<text x="137" y="26" font-size="4" font-family="Helvetica, sans-serif">Q10</text>
+<text x="42" y="26" font-size="4" font-family="Helvetica, sans-serif">Q110</text>
+<text x="14" y="26" font-size="4" font-family="Helvetica, sans-serif">S110</text>
+<text x="105" y="26" font-size="4" font-family="Helvetica, sans-serif">T1</text>
+<text x="95" y="80" font-size="4" font-family="Helvetica, sans-serif">TV110</text>
+<text x="54" y="17" font-size="4" font-family="Helvetica, sans-serif">110 kV</text>
+<text x="143" y="17" font-size="4" font-family="Helvetica, sans-serif">10 kV</text>
+</svg>
