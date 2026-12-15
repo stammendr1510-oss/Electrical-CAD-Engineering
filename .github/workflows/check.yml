@@ -13,15 +13,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Проверить опубликованный учебный комплект
+      - name: Проверить версии схем и исходники
         shell: bash
         run: |
           set -euo pipefail
-          python -m zipfile -t Electrical-CAD-Engineering-0.1.0.zip
-          python -m zipfile -e Electrical-CAD-Engineering-0.1.0.zip "$RUNNER_TEMP/ecad"
-          cd "$RUNNER_TEMP/ecad/Electrical-CAD-Engineering"
+          if [ -f src/ecad.py ]; then
+            echo 'Источник проверки: рабочее дерево Git'
+          else
+            echo 'Источник проверки: архив прототипа 0.1.1'
+            python -m zipfile -t Electrical-CAD-Engineering-0.1.1.zip
+            python -m zipfile -e Electrical-CAD-Engineering-0.1.1.zip "$RUNNER_TEMP/ecad"
+            cd "$RUNNER_TEMP/ecad/Electrical-CAD-Engineering"
+          fi
           python -m pip install -r requirements.txt
           python -m unittest discover -s tests -v
           python scripts/check_memory.py
-          python src/ecad.py examples/one-line.json --out build
-          python scripts/build_site.py build build/site
+          python src/ecad.py examples/one-line.json --out build/one-line
+          python src/ecad.py examples/bus-vt.json --out build/bus-vt
+          python scripts/build_site.py build/one-line build/site
